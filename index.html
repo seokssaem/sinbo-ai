@@ -621,7 +621,7 @@ xlsx 파일로 내려받을 수 있게 해 주세요. 변환하면서 빠지거�
 <pre><code>[가2] 시트 A열에 지점, E열에 달성율, F열에 전년 대비 증감이 있습니다.
 J열에 &quot;동지점: 달성율 92.2%, 전년 대비 +60&quot;처럼 문장을 자동으로 만들고, 달성율이 100% 미만이면 끝에 &quot;(점검 필요)&quot;를 붙이는 수식을 알려 주세요.</code></pre>
 </article></div></div></section>
-<footer class="band foot"><div class="wrap">이 페이지의 기업명, 인명, 연락처, 금액, 제도는 모두 교육용 가상 자료입니다. 실제 기업·인물·수치·제도와 관계없습니다.<p class="by">석득화 강사 · <span class="nolink">seokssaem<span>@</span>naver.com</span></p></div></footer>
+<footer class="band foot"><div class="wrap">이 페이지의 기업명, 인명, 연락처, 금액, 제도는 모두 교육용 가상 자료입니다. 실제 기업·인물·수치·제도와 관계없습니다.<p class="by">석득화 강사 · <span class="nolink" id="em" data-u="measskoes" data-d="moc.revan">seokssaem [at] naver.com</span></p></div></footer>
 
 <script>
 {
@@ -673,6 +673,7 @@ const mark=()=>{
  });
 };
 mark();setInterval(mark,60000);
+const em=document.getElementById("em");if(em){const r=s=>s.split("").reverse().join("");em.textContent=r(em.dataset.u)+"@"+r(em.dataset.d)}
 const SITE=true;
 const btn=document.getElementById("dlx"),msg=document.getElementById("dlmsg");
 if(SITE){btn.hidden=true;document.getElementById("dla").hidden=false}
