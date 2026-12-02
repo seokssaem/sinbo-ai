@@ -127,7 +127,10 @@ input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;margin-right:6px
 .cmp img:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .cmp figcaption{padding:6px 10px;font-size:13px;line-height:1.45;color:var(--mute);border-top:1px solid var(--line)}
 .cmp figcaption b{display:block;color:var(--ink)}
+.cmp2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp2 img{max-height:220px;object-fit:cover;object-position:top}
 @media(max-width:700px){.cmp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cmp2{grid-template-columns:minmax(0,1fr)}}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(6,10,24,.97);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;padding:4px 4px 10px;font-size:15px}
 .lb .x{flex:none;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700}
@@ -164,7 +167,7 @@ html{scroll-behavior:smooth}
   <nav aria-label="오늘 시간표"><ol class="sched" id="sched"><li data-h="09:00"><a href="#s1"><span class="t">09:00</span><span class="k">오전 1</span><span class="n"><span class="sched-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7z"/><path d="m8 12 3 3 5-6"/></svg></span><span>오리엔테이션 · ChatGPT 기본 소개</span></span></a></li><li data-h="10:00"><a href="#s2"><span class="t">10:00</span><span class="k">오전 2</span><span class="n"><span class="sched-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><span>GPT 기본 활용 실습</span></span></a></li><li data-h="11:00"><a href="#s3"><span class="t">11:00</span><span class="k">오전 3</span><span class="n"><span class="sched-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3 6 2 2 3-3M3 13l2 2 3-3M12 6h9M12 13h9M12 19h9M4 19h3"/></svg></span><span>프롬프트 엔지니어링 기초</span></span></a></li><li class="lunch" data-h="12:00"><span class="t">12:00</span><span class="k"></span><span class="n">점심</span></li><li data-h="13:00"><a href="#s4"><span class="t">13:00</span><span class="k">오후 1</span><span class="n"><span class="sched-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></svg></span><span>보고서 자동화와 문서 정리</span></span></a></li><li data-h="14:00"><a href="#s5"><span class="t">14:00</span><span class="k">오후 2</span><span class="n"><span class="sched-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3v18h18M7 17v-4m5 4V9m5 8V5M6 9l5-4 4 1 5-4"/></svg></span><span>보증상담 · 기업현황 · 재무 분석</span></span></a></li><li data-h="15:00"><a href="#s6"><span class="t">15:00</span><span class="k">오후 3</span><span class="n"><span class="sched-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m8 14 3 3 5-6"/></svg></span><span>심사의견서 · 고객 / 민원 응대</span></span></a></li><li data-h="16:00"><a href="#s7"><span class="t">16:00</span><span class="k">오후 4</span><span class="n"><span class="sched-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 9v12"/></svg></span><span>보증실적 엑셀 자동화 · 안내문</span></span></a></li><li data-h="17:00"><a href="#s8"><span class="t">17:00</span><span class="k">오후 5</span><span class="n"><span class="sched-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 4 8.5a3.5 3.5 0 0 0 .5 6.5A3 3 0 0 0 9 19.5a3 3 0 0 0 3-1.5z"/><path d="M12 5v13.5M12 9h3.5M12 14h2.5l2 2"/><circle cx="17.5" cy="9" r="1.5"/><circle cx="18" cy="17.5" r="1.5"/></svg></span><span>나만의 작성기 · AI 보안 · 업무 설계</span></span></a></li></ol></nav>
  </div>
 </div>
-<div class="nav" aria-label="교시 바로가기"><a href="#s1">오전 1</a><a href="#s2">오전 2</a><a href="#s3">오전 3</a><a href="#s4">오후 1</a><a href="#s5">오후 2</a><a href="#s6">오후 3</a><a href="#s7">오후 4</a><a href="#s8">오후 5</a><a href="#s9">부록</a><a href="#s10">사무실에서 A→Z</a><a href="#s11">Work</a></div>
+<div class="nav" aria-label="교시 바로가기"><a href="#s1">오전 1</a><a href="#s2">오전 2</a><a href="#s3">오전 3</a><a href="#s4">오후 1</a><a href="#s5">오후 2</a><a href="#s6">오후 3</a><a href="#s7">오후 4</a><a href="#s8">오후 5</a><a href="#s9">부록</a><a href="#s10">사무실에서 A→Z</a><a href="#s11">Work · 플러그인</a></div>
 <section class="band intro"><div class="wrap"><div class="introbox"><p>모든 기업명, 인명, 연락처, 금액, 제도는 <strong>교육용 가상 자료</strong>입니다. 실제 업무 자료나 고객정보는 ChatGPT에 입력하지 마세요. 각 예제는 <strong>[자료]</strong>와 <strong>[프롬프트]</strong>로 되어 있습니다. 프롬프트의 <code>[자료 붙여넣기]</code> 자리에 위 자료를 복사해 넣으세요. AI의 결과는 초안입니다. 수치와 규정은 반드시 자료와 대조해 확인하세요.</p>
 </div></div></section>
 <section class="band sec" id="s1"><div class="wrap"><header class="sh"><div class="time">09:00</div><div><p class="kicker">오전 1교시</p><div class="finance-heading"><span class="finance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7z"/><path d="m8 12 3 3 5-6"/></svg></span><h2>오리엔테이션 · ChatGPT 기본 소개</h2></div><p class="goal">안전하게 쓰기 위한 설정까지 마칩니다</p></div></header><div class="exs"><article class="ex"><h3>예제 1-1 · 개인화 설정 (설정 &gt; 개인 맞춤 설정에 입력)</h3><pre><code>나는 신용보증재단 [영업점/본점] 소속 [보증상담/심사] 담당자입니다.
@@ -665,7 +668,7 @@ xlsx 파일로 내려받을 수 있게 해 주세요. 변환하면서 빠지거�
 <pre><code>[가2] 시트 A열에 지점, E열에 달성율, F열에 전년 대비 증감이 있습니다.
 J열에 &quot;동지점: 달성율 92.2%, 전년 대비 +60&quot;처럼 문장을 자동으로 만들고, 달성율이 100% 미만이면 끝에 &quot;(점검 필요)&quot;를 붙이는 수식을 알려 주세요.</code></pre>
 </article></div></div></section>
-<section class="band sec" id="s11"><div class="wrap"><header class="sh"><div class="time">Work</div><div><p class="kicker">부록 · 유료 · 데스크톱 앱</p><div class="finance-heading"><span class="finance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h2>ChatGPT Work로 완성 파일 받기</h2></div><p class="goal">목표만 주면 엑셀 · 워드 · 슬라이드를 한 번에 만들어 주는 기능과 활용 예제</p></div></header><blockquote>
+<section class="band sec" id="s11"><div class="wrap"><header class="sh"><div class="time">Work</div><div><p class="kicker">부록 · 유료 · 데스크톱 앱</p><div class="finance-heading"><span class="finance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h2>Work · 플러그인 · Sites</h2></div><p class="goal">완성 파일 받기(Work), 다른 서비스 연결(플러그인), 웹페이지 만들기(Sites)</p></div></header><blockquote>
 <p><strong>Work는 "대화"가 아니라 "완성 파일"을 받는 기능입니다.</strong> 목표를 주면 스스로 단계를 나누고, 엑셀·워드·파워포인트 파일을 직접 만들거나 고쳐서 돌려줍니다. 오늘 수업에서 Chat으로 하나씩 만든 것을 Work는 한 번에 묶어서 해 줍니다. 기능 이름과 요금제별 범위는 자주 바뀝니다. 아래 내용은 2026년 12월 기준이며, 쓰기 전에 화면을 확인하세요.</p>
 </blockquote>
 <div class="exs"><article class="ex"><h3>W-0 · 어디서 쓸 수 있나요?</h3><table>
@@ -772,6 +775,69 @@ J열에 &quot;동지점: 달성율 92.2%, 전년 대비 +60&quot;처럼 문장�
 [결과물] docx 1개: 업무별로 ① 언제 쓰는지 ② 바로 복사해 쓰는 프롬프트 ③ 결과를 확인하는 방법 ④ 넣으면 안 되는 정보. 맨 앞에 보안 수칙 1쪽.
 [규칙] Chat으로 충분한 업무와 Work가 나은 업무를 구분해서 표시해 주세요.
 [보고] 업무별로 예상되는 시간 절약 포인트를 한 줄씩 적어 주세요.</code></pre>
+</article><article class="ex"><h3>W-7 · 플러그인: ChatGPT를 다른 서비스와 연결하기</h3><p>왼쪽 메뉴 <strong>플러그인</strong>(chatgpt.com/plugins)에서 Gmail, Google Drive, Outlook, Canva, Dropbox 같은 서비스를 ChatGPT에 연결할 수 있습니다. 연결하면 대화나 Work에서 그 서비스의 메일·파일·디자인을 직접 읽고 만들 수 있습니다.</p>
+<div class="cmp cmp2">
+<figure><img src="캡처/P01.jpg" alt="유료 계정의 플러그인 화면: 인기 플러그인 목록과 추가(+) 버튼"><figcaption><b>유료 계정</b> 목록의 플러그인을 바로 추가(+)할 수 있습니다</figcaption></figure>
+<figure><img src="캡처/P02.jpg" alt="무료 계정의 플러그인 화면: 같은 목록이 보이지만 일부(예: Google Drive)는 흐리게 표시됩니다"><figcaption><b>무료 계정</b> 목록은 같지만 일부(예: Google Drive)는 흐리게 표시되어 바로 쓸 수 없습니다</figcaption></figure>
+</div>
+
+<ul>
+<li><strong>요금제별 범위</strong>: 무료도 플러그인을 찾아서 쓸 수 있지만 일부 플러그인과 기능은 유료에서만 됩니다. 범위가 자주 바뀌니 화면에서 확인하세요.</li>
+<li><strong>쓰는 방법</strong>: 플러그인 화면에서 [+]로 추가 → 해당 서비스 계정으로 로그인해 권한 허용 → 대화에서 그 서비스를 이용하도록 요청합니다(대화창 [+] 메뉴에서 고르거나 이름을 불러서 요청).</li>
+<li><strong>보안 (가장 중요)</strong>: 메일·드라이브를 연결하면 ChatGPT가 그 계정의 내용을 읽을 수 있게 됩니다. <strong>업무 메일·업무 드라이브는 사내 승인 없이 연결하지 않습니다.</strong> 실습은 개인 계정과 가상 자료로만 합니다. 다 쓴 연결은 설정에서 해제합니다.</li>
+</ul>
+<p><strong>영업점 업무에서 써 볼 만한 것</strong> (개인 계정 · 가상 자료로 연습)</p>
+<table>
+<thead>
+<tr class="header">
+<th>플러그인</th>
+<th>이런 일에</th>
+<th>요청 예</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Canva</td>
+<td>고객 안내 카드, 교육 자료 표지</td>
+<td>아래 프롬프트</td>
+</tr>
+<tr class="even">
+<td>Google Drive · Dropbox</td>
+<td>저장해 둔 가상 실습 파일을 바로 읽어 요약·정리</td>
+<td>"드라이브의 '총괄표_자동화실습' 파일에서 가2 시트를 읽고 3줄 보고 코멘트를 써 줘"</td>
+</tr>
+<tr class="odd">
+<td>Gmail · Outlook</td>
+<td>(개인 메일 기준) 받은 안내 메일 정리, 답장 초안</td>
+<td>"이번 주 받은 교육 안내 메일을 일정표로 정리해 줘"</td>
+</tr>
+</tbody>
+</table>
+<pre><code>Canva로 고령 고객용 &quot;보증 기한연장 안내&quot; 카드 1장을 디자인해 주세요.
+- 크기: A4 세로, 큰 글씨(제목 40pt 이상), 색은 남색과 흰색 위주
+- 내용: 대상, 신청 기한, 신청 방법, 준비서류, 문의처 (아래 가상 정보만 사용)
+- 기관 로고나 실제 연락처는 넣지 마세요. 연락처 자리는 &quot;○○지점 000-000-0000&quot;으로
+[예제 7-3 A의 기한연장 정보 붙여넣기]</code></pre>
+</article><article class="ex"><h3>W-8 · Sites: 대화로 웹페이지 만들기 (유료 · 베타)</h3><p><strong>Sites</strong>는 ChatGPT Work에서 웹페이지·간단한 웹앱을 만들어 링크로 공유하는 기능입니다(현재 베타). 이 실습 페이지 같은 자료 페이지를 말로 설명해서 만들 수 있습니다.</p>
+<ul>
+<li><strong>요금제</strong>: Plus 이상 유료에서 Work 안에서 씁니다. 무료와 Go에는 없습니다.</li>
+<li><strong>공유</strong>: 처음에는 만든 사람만 볼 수 있고, 공유 범위를 직접 정합니다. 보는 사람에게 ChatGPT 로그인이 필요할 수 있습니다.</li>
+<li><strong>주의</strong>: 기관의 공식 홈페이지나 고객 대상 공지처럼 보이게 만들어 외부에 공개하지 않습니다. 팀 내부 참고 자료나 교육·연습용으로 씁니다. 실제 고객정보·실적은 넣지 않습니다.</li>
+</ul>
+<p><strong>예 1 · 특례보증 상담 자가진단 페이지 (팀 내부 연습용)</strong></p>
+<pre><code>Sites로 영업점 직원이 상담할 때 참고하는 &quot;재도약 특례보증 자가진단&quot; 페이지를 만들어 주세요.
+- 입력: 최근 3개월 매출 감소율(%), 휴·폐업 여부, 금융기관 연체 여부, 세금 체납(없음/분납 중/체납)
+- 결과: &quot;대상 가능 / 확인 필요 / 대상 아님&quot;과 그 이유, 필요 서류 목록
+- 근거는 아래 가상 시행문만 사용하고, 시행문에 없는 내용은 &quot;[규정 확인 필요]&quot;로 표시
+- 페이지 맨 위에 &quot;교육용 가상 자료입니다&quot;를 크게 표시
+[예제 6-3의 가상 시행문 붙여넣기]</code></pre>
+<p><strong>예 2 · 우리 팀 프롬프트 모음 페이지</strong></p>
+<pre><code>Sites로 우리 팀이 함께 보는 &quot;업무별 ChatGPT 프롬프트 모음&quot; 페이지를 만들어 주세요.
+- 구성: 업무별 카드(상담일지 요약, 민원 답변, 공문 교정, 엑셀 수식 요청, 보고 코멘트), 카드마다 프롬프트와 [복사] 버튼, 주의사항 한 줄
+- 맨 위에 보안 수칙 3가지(실제 고객정보 금지, AI 결과는 초안, 학습 활용 끄기)
+- 휴대폰에서도 보기 좋게, 글씨는 크게
+[오늘 쓴 프롬프트 중 자주 쓸 것 붙여넣기]</code></pre>
+<p>받은 뒤 확인: 공유 범위(나만 / 팀 / 링크 공개), 자가진단의 경계값(매출 감소율 정확히 20%) 결과</p>
 </article></div></div></section>
 <footer class="band foot"><div class="wrap">이 페이지의 기업명, 인명, 연락처, 금액, 제도는 모두 교육용 가상 자료입니다. 실제 기업·인물·수치·제도와 관계없습니다.<p class="by">석득화 강사 · <span class="nolink" id="em" data-u="measskoes" data-d="moc.revan">seokssaem [at] naver.com</span></p></div></footer>
 
