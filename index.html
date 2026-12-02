@@ -1009,6 +1009,7 @@ const mark=()=>{
 mark();setInterval(mark,60000);
 const em=document.getElementById("em");if(em){const r=s=>s.split("").reverse().join("");em.textContent=r(em.dataset.u)+"@"+r(em.dataset.d)}
 const SITE=true;
+const FILES={};
 const btn=document.getElementById("dlx"),msg=document.getElementById("dlmsg");
 if(SITE){btn.hidden=true;document.getElementById("dla").hidden=false}
 let dl=null;
@@ -1017,7 +1018,9 @@ if(!SITE)(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=n
 document.querySelectorAll("a[data-dl]").forEach(a=>a.addEventListener("click",async e=>{
  if(SITE)return; e.preventDefault();
  if(!dl)return;
- try{const r=await fetch(a.getAttribute("href"));const bl=await r.blob();await dl.save({filename:decodeURIComponent(a.getAttribute("href").split("/").pop()),data:bl})}catch(err){}
+ const fn=decodeURIComponent(a.getAttribute("href").split("/").pop()),b6=FILES[fn];if(!b6)return;
+ const bin=atob(b6),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ try{await dl.save({filename:fn,data:new Blob([u])})}catch(err){}
 }));
 btn.addEventListener("click",async()=>{
  if(!dl){msg.textContent=fallback;return}
