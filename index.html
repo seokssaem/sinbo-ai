@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>ChatGPT 실무 과정 실습</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Light is the default (projector); the button switches to dark.
+   VOICE everyday learning: a one-day course workbook
+   IDEA the printed day-sheet a trainee keeps open on the desk: timetable on top, tabbed practice cards below
+   PICTURE the day's timetable drawn large in the navy band, hanging times, the current period lit
+   COLOUR navy ground band, white cards, weather-scale accents (blue, teal, yellow, red) one per half-day
+   TYPE Red Hat Display for numerals + Noto Sans KR for text
+   LAYOUT laptop: title left, timetable right in the band; phone: title, timetable, then cards */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1020);--card:light-dark(#ffffff,#141b30);--ink:light-dark(#10162b,#e8ecf7);--mute:light-dark(#4d5672,#a6aecb);--line:light-dark(#dfe3ee,#2a3352);--navy:#0b1433;--blue:light-dark(#3b4fd8,#8c9bff);--teal:light-dark(#127c80,#4fc1c6);--sun:#f7e463;--red:light-dark(#c8361f,#ff7a63);--code:light-dark(#f1f3f9,#0f1528);--topbg:light-dark(#e8eefc,#0b1433);--topink:light-dark(#0b1433,#ffffff);--topmute:light-dark(#3a4670,#b9c3ec);--topline:light-dark(rgba(11,20,51,.16),rgba(255,255,255,.2));--rulebg:light-dark(#ffffff,rgba(255,255,255,.08));--hl:light-dark(#9a3412,#f7e463);--tnum:light-dark(#3b4fd8,#9fb0ff);--btn:light-dark(#3b4fd8,#f7e463);--btnink:light-dark(#ffffff,#0b1433)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0;word-break:keep-all}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--topbg);color:var(--topink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+.org{margin:0 0 10px;color:var(--topmute);font-size:15px}
+.toprow{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.theme{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--topline);background:var(--rulebg);color:var(--topink);font-size:14px;font-weight:700}
+.theme:hover{border-color:var(--tnum)}
+h1{font:800 clamp(32px,4.4vw,50px)/1.12 "Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 16px}
+.lead{color:var(--topmute);margin:0 0 22px;max-width:34em}
+.rules{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.rules li{background:var(--rulebg);border-left:4px solid var(--sun);padding:10px 14px;border-radius:6px;color:var(--topink)}
+.rules b{color:var(--hl)}
+.dl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+button{font:inherit;cursor:pointer}
+.dlb{background:var(--btn);color:var(--btnink);border:0;border-radius:8px;padding:12px 18px;font-weight:800;min-height:44px}
+.dlb:hover{filter:brightness(1.05)}.dlb:focus-visible{outline:3px solid var(--topink);outline-offset:2px}
+.dlmsg{color:var(--topmute);font-size:14px}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--topline)}
+.sched li{border-bottom:1px solid var(--topline)}
+.sched a,.sched .lunch{display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:14px;align-items:baseline;padding:11px 8px;color:var(--topink);text-decoration:none;border-radius:6px}
+.sched a:hover{background:var(--rulebg)}
+.sched .t{font:800 clamp(22px,2.4vw,30px)/1 "Red Hat Display",sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--tnum)}
+.sched .k{font-size:13px;color:var(--topmute);white-space:nowrap}
+.sched .n{font-weight:600}
+.sched li.lunch{opacity:.6}
+.sched li.now a{background:var(--sun);color:#0b1433}
+.sched li.now .t,.sched li.now .k{color:#0b1433}
+.sched li.now .n::after{content:"  지금";font-size:13px;font-weight:800}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--card);z-index:6}
+.nav a{flex:none;padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--line)}
+.nav a:hover{border-color:var(--blue);color:var(--blue)}
+.intro{padding-bottom:0}
+.introbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;color:var(--mute)}
+.introbox b,.introbox strong{color:var(--ink)}.introbox p{margin:4px 0}
+.sec{scroll-margin-top:56px}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:start;margin-bottom:22px}
+.sh .time{font:800 clamp(30px,4vw,46px)/1 "Red Hat Display",sans-serif;letter-spacing:-.02em;color:var(--blue);padding-top:4px}
+.sec:nth-of-type(n+6) .sh .time{color:var(--teal)}
+.kicker{margin:0;color:var(--mute);font-size:14px;font-weight:600}
+h2{margin:2px 0 4px;font-size:clamp(24px,2.8vw,32px);line-height:1.2;letter-spacing:-.02em}
+.goal{margin:0;color:var(--mute)}
+.exs{display:grid;gap:18px}
+blockquote{margin:0 0 16px;padding:12px 16px;border-left:4px solid var(--blue);background:var(--card);border-radius:6px;color:var(--mute)}
+blockquote p{margin:4px 0}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,26px)}
+.ex.demo{border-style:dashed}
+h3{margin:0 0 12px;font-size:19px;line-height:1.4}
+.badge{display:inline-block;margin-right:8px;font-size:12px;font-weight:800;background:var(--red);color:#fff;padding:2px 8px;border-radius:4px;vertical-align:2px}
+.ex p{margin:10px 0}
+.ex ul{padding-left:1.2em}
+.ex li{margin:4px 0}
+.cb{position:relative;margin:10px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;padding-right:76px;margin:0;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 "Noto Sans KR",system-ui,sans-serif}
+code{font-family:inherit}
+p code{background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.cp{position:absolute;top:8px;right:8px;min-height:36px;padding:6px 12px;border-radius:6px;border:1px solid var(--blue);background:var(--card);color:var(--blue);font-size:14px;font-weight:700}
+.cp:hover{background:var(--blue);color:#fff}.cp.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;font-size:15px;min-width:280px}
+th,td{border-bottom:1px solid var(--line);padding:7px 12px;text-align:left}
+th{background:var(--code)}
+td:not(:first-child){font-variant-numeric:tabular-nums;white-space:nowrap}
+details.check{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--code)}
+details.check summary{cursor:pointer;font-weight:700;color:var(--teal)}
+details.check p{margin:8px 0 4px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.ex.has-shots{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:24px;align-items:start}
+.ex.has-shots>h3{grid-column:1/-1}
+.shots{display:grid;gap:12px;position:sticky;top:64px}
+.shot{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--code)}
+.shot button.th{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shot img{display:block;width:100%;height:150px;object-fit:cover;object-position:top}
+.shot figcaption{padding:6px 10px;font-size:13px;line-height:1.45;color:var(--mute);background:var(--card);border-top:1px solid var(--line)}
+.shot button.th:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(6,10,24,.97);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;padding:4px 4px 10px;font-size:15px}
+.lb .x{flex:none;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700}
+.lb .sc{flex:1;overflow:auto;border-radius:8px;background:#fff}
+.lb .sc img{display:block;width:100%;max-width:1200px;margin:0 auto;height:auto}
+[hidden]{display:none!important}
+@media(max-width:900px){.ex.has-shots{display:block}.shots{position:static;display:flex;overflow-x:auto;gap:10px;margin-top:14px;padding-bottom:4px}.shot{flex:none;width:190px}.shot img{height:130px}}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sched a,.sched .lunch{grid-template-columns:auto minmax(0,1fr);gap:4px 12px}.sched .k{grid-column:2;grid-row:1}.sched .n{grid-column:2}.sh{grid-template-columns:minmax(0,1fr)}pre{font-size:14px}table{font-size:13px}th,td{padding:6px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="band top">
+ <div class="wrap">
+  <div>
+   <div class="toprow"><p class="org">신용보증재단 임직원 직무역량 강화 교육 · 1일 8시간</p><button class="theme" id="theme" type="button">어둡게 보기</button></div>
+   <h1>ChatGPT 생성형 AI 활용 실무 과정</h1>
+   <p class="lead">오늘 실습에 필요한 자료와 프롬프트가 모두 이 페이지에 있습니다. 회색 상자 오른쪽의 <b>복사</b> 버튼을 누르고 ChatGPT에 붙여 넣으세요.</p>
+   <ul class="rules">
+    <li><b>실제 고객정보 금지</b> · 이름, 사업자번호, 연락처, 실제 실적은 ChatGPT에 넣지 않습니다</li>
+    <li><b>AI 결과는 초안</b> · 숫자와 규정은 반드시 자료와 대조합니다</li>
+    <li><b>학습 활용 끄기</b> · 설정 → 데이터 제어에서 "모두를 위한 모델 개선"을 끕니다</li>
+   </ul>
+   <p class="dlmsg" style="margin:0 0 12px">수업 후에는 맨 아래 <a href="#s10" style="color:inherit;font-weight:700">사무실에서 A→Z</a>를 따라 우리 총괄표를 직접 자동화해 보세요.</p>
+    <div class="dl">
+    <button class="dlb" id="dlx" type="button">엑셀 실습 파일 받기</button><a class="dlb" id="dla" href="총괄표_자동화실습.xlsx" download hidden style="text-decoration:none">엑셀 실습 파일 받기</a>
+    <span class="dlmsg" id="dlmsg">총괄표_자동화실습.xlsx · 오후 3교시에 사용</span>
+   </div>
+  </div>
+  <nav aria-label="오늘 시간표"><ol class="sched" id="sched"><li data-h="09:00"><a href="#s1"><span class="t">09:00</span><span class="k">오전 1</span><span class="n">오리엔테이션 · ChatGPT 기본 소개</span></a></li><li data-h="10:00"><a href="#s2"><span class="t">10:00</span><span class="k">오전 2</span><span class="n">GPT 기본 활용 실습</span></a></li><li data-h="11:00"><a href="#s3"><span class="t">11:00</span><span class="k">오전 3</span><span class="n">프롬프트 엔지니어링 기초</span></a></li><li class="lunch" data-h="12:00"><span class="t">12:00</span><span class="k"></span><span class="n">점심</span></li><li data-h="13:00"><a href="#s4"><span class="t">13:00</span><span class="k">오전 4</span><span class="n">보고서 자동화와 문서 정리</span></a></li><li data-h="14:00"><a href="#s5"><span class="t">14:00</span><span class="k">오후 1</span><span class="n">보증상담 · 기업현황 · 재무 분석</span></a></li><li data-h="15:00"><a href="#s6"><span class="t">15:00</span><span class="k">오후 2</span><span class="n">심사의견서 · 고객 / 민원 응대</span></a></li><li data-h="16:00"><a href="#s7"><span class="t">16:00</span><span class="k">오후 3</span><span class="n">보증실적 엑셀 자동화 · 안내문</span></a></li><li data-h="17:00"><a href="#s8"><span class="t">17:00</span><span class="k">오후 4</span><span class="n">나만의 작성기 · AI 보안 · 업무 설계</span></a></li></ol></nav>
+ </div>
+</div>
+<div class="nav" aria-label="교시 바로가기"><a href="#s1">오전 1</a><a href="#s2">오전 2</a><a href="#s3">오전 3</a><a href="#s4">오전 4</a><a href="#s5">오후 1</a><a href="#s6">오후 2</a><a href="#s7">오후 3</a><a href="#s8">오후 4</a><a href="#s9">부록</a><a href="#s10">사무실에서 A→Z</a></div>
+<section class="band intro"><div class="wrap"><div class="introbox"><p>모든 기업명, 인명, 연락처, 금액, 제도는 <strong>교육용 가상 자료</strong>입니다. 실제 업무 자료나 고객정보는 ChatGPT에 입력하지 마세요. 각 예제는 <strong>[자료]</strong>와 <strong>[프롬프트]</strong>로 되어 있습니다. 프롬프트의 <code>[자료 붙여넣기]</code> 자리에 위 자료를 복사해 넣으세요. AI의 결과는 초안입니다. 수치와 규정은 반드시 자료와 대조해 확인하세요.</p>
+</div></div></section>
+<section class="band sec" id="s1"><div class="wrap"><header class="sh"><div class="time">09:00</div><div><p class="kicker">오전 1교시</p><h2>오리엔테이션 · ChatGPT 기본 소개</h2><p class="goal">안전하게 쓰기 위한 설정까지 마칩니다</p></div></header><div class="exs"><article class="ex"><h3>예제 1-1 · 개인화 설정 (설정 &gt; 개인 맞춤 설정에 입력)</h3><pre><code>나는 신용보증재단 [영업점/본점] 소속 [보증상담/심사] 담당자입니다.
+답변은 한국어로, 공문서에 어울리는 간결한 문체로 작성해 주세요.
+불확실한 내용은 추정이라고 표시하고, 확인이 필요한 항목을 따로 알려 주세요.</code></pre>
+<p>설정 체크: ☐ 데이터 제어에서 "모두를 위한 모델 개선" 끄기 ☐ 임시 채팅 위치 확인</p>
+<p><img src="캡처/002.jpg" alt="요금제 화면: 오늘 실습은 무료(Free)로 충분합니다" /></p>
+<p><img src="캡처/010.jpg" alt="설정 → 개인 맞춤 설정 → 사용자 지정 지침에 입력한 모습" /></p>
+<p><img src="캡처/014.jpg" alt="설정 → 데이터 관리 → &#39;모델 개선을 위한 데이터 학습 허용&#39;을 끕니다(빨간 상자)" /></p>
+</article></div></div></section>
+<section class="band sec" id="s2"><div class="wrap"><header class="sh"><div class="time">10:00</div><div><p class="kicker">오전 2교시</p><h2>GPT 기본 활용 실습</h2><p class="goal">요약 · 교정 · 답변 초안을 업무 문서에 적용합니다</p></div></header><div class="exs"><article class="ex"><h3>예제 2-1 · 안내문 요약</h3><p><strong>[자료]</strong> 가상 안내문: 2026년 희망 소상공인 특례보증 시행 안내</p>
+<pre><code>□ 지원대상: 사업자등록 후 6개월 이상 영업 중인 소상공인(제외업종 제외), 최근 1년 내 휴·폐업 이력이 없는 사업자
+□ 지원한도: 업체당 최대 5천만 원(운전자금). 기존 보증 이용 업체는 잔액을 합산하여 한도를 적용
+□ 보증기간: 5년(1년 단위 기한연장 가능). 분할상환 원칙, 거치기간 최대 1년
+□ 보증료: 연 0.8% 고정(감면 대상 업체는 별도 안내)
+□ 신청방법: 재단 홈페이지·앱 비대면 신청 또는 관할 영업점 방문 상담(법인·공동사업자는 방문 상담)
+□ 신청기간: 2026. 12. 1.부터 예산 소진 시까지(선착순)
+□ 유의사항: 신용상태, 매출 확인 서류, 현장 확인 결과에 따라 지원이 제한되거나 한도가 감액될 수 있으며, 세금 체납·휴폐업 사실이 확인되면 보증이 거절될 수 있음
+□ 문의: 가상신용보증재단 고객센터 000-0000-0000</code></pre>
+<p><strong>[프롬프트]</strong></p>
+<pre><code>아래 안내문을 신용보증 이용 고객이 이해하기 쉽게 5줄 이내로 요약하고,
+핵심 일정과 조건은 표로 정리해 주세요.
+[자료 붙여넣기]</code></pre>
+<p><img src="캡처/016.jpg" alt="입력 화면: 프롬프트와 안내문을 함께 붙여 넣기" /></p>
+<p><img src="캡처/015.jpg" alt="결과 화면" /></p>
+</article><article class="ex"><h3>예제 2-2 · 공문체 교정</h3><p><strong>[자료]</strong></p>
+<pre><code>① 요청하신 서류 빨리 보내주셔야 심사 진행됩니다.
+② 대표님 매출이 줄어서 이번엔 한도가 좀 깎일 것 같은데 양해 부탁드려요.
+③ 기한연장 하시려면 이번달 말까지 지점에 오셔서 신청서랑 사업자등록증 내시면 되구요 안 하시면 보증 끝나서 대출 갚으셔야 합니다.</code></pre>
+<p><strong>[프롬프트]</strong></p>
+<pre><code>다음 문장을 정중한 공문서체로 고쳐 쓰고, 고친 부분을 이유와 함께 표로 알려 주세요.
+[자료 붙여넣기]</code></pre>
+<p><img src="캡처/017.jpg" alt="입력 화면" /></p>
+<p><img src="캡처/018.jpg" alt="결과 화면: 문장별 수정과 이유" /></p>
+</article><article class="ex"><h3>예제 2-3 · 고객 메일 답변 + 지침 대조</h3><p><strong>[자료 A]</strong> 가상 운용 지침 (요약)</p>
+<pre><code>제2조(지원대상) 사업자등록 후 6개월 이상 영업 중인 소상공인으로서 최근 1년 이내 휴·폐업 이력이 없는 자
+제3조(지원한도) ① 업체당 5천만 원 이내 ② 기존 보증 이용 업체는 기존 보증잔액과 신규 보증금액을 합산하여 1억 원 이내
+제5조(보증료) 연 0.8%
+제6조(제출서류) 사업자등록증 사본, 신분증, 최근 1년간 매출 증빙(부가가치세 신고서 또는 카드매출 자료)
+제8조(보증 거절) 국세·지방세 체납, 금융기관 연체 중, 휴·폐업 사실이 확인되는 경우</code></pre>
+<p><strong>[자료 B]</strong> 고객 문의 메일</p>
+<pre><code>음식점을 운영 중인데요. 작년에 보증으로 3천만 원 받았고 아직 1천8백만 원 남았습니다.
+이번 특례보증으로 5천만 원 신청하면 가능한가요? 보증료는 얼마이고, 서류는 뭘 가져가야 하나요?</code></pre>
+<p><strong>[프롬프트]</strong></p>
+<pre><code>[자료 A]의 지침만 근거로 [자료 B] 고객 메일에 대한 답변 초안을 정중하게 작성해 주세요.
+각 안내 내용 뒤에 근거 조항을 (제○조)로 표시하고, 지침만으로 확답할 수 없는 부분은 &quot;심사 후 확정&quot;이라고 써 주세요.
+[자료 A 붙여넣기]
+[자료 B 붙여넣기]</code></pre>
+<details class="check"><summary>확인 포인트</summary>
+
+<p>확인 포인트: 기존 잔액 1,800만 원 + 신규 5,000만 원 = 6,800만 원으로 1억 원 이내입니다(제3조②). 단, 실제 승인은 심사 결과에 따릅니다.</p>
+</details>
+
+<p><img src="캡처/020.jpg" alt="입력 화면: 지침과 고객 메일을 함께 붙여 넣기" /></p>
+<p><img src="캡처/019.jpg" alt="결과 화면: 근거 조항이 표시된 답변 초안" /></p>
+</article></div></div></section>
+<section class="band sec" id="s3"><div class="wrap"><header class="sh"><div class="time">11:00</div><div><p class="kicker">오전 3교시</p><h2>프롬프트 엔지니어링 기초</h2><p class="goal">5요소로 쓰고 상담일지 · 채권회수 보고서에 적용합니다</p></div></header><div class="exs"><article class="ex"><h3>예제 3-1 · 5요소로 고치기</h3><p><strong>[나쁜 프롬프트]</strong> <code>상담일지 정리해줘</code></p>
+<p><strong>[5요소 템플릿]</strong></p>
+<pre><code>[역할] 당신은 신용보증재단 보증심사 경험이 풍부한 심사역입니다.
+[맥락] (누구의 무엇을, 왜)
+[작업] (해야 할 일)
+[형식] (표/목록/문장 수/문체)
+[제약] (포함·제외 사항, 모르면 &quot;확인 필요&quot;로 표시)</code></pre>
+</article><article class="ex"><h3>예제 3-2 · 상담일지 요약과 현장실사 질문</h3><p><strong>[자료]</strong> 가상 상담일지: 가나다식당 (기업 A)</p>
+<pre><code>상담일: 2026. 11. 10. / 영업점 방문
+업종: 한식 일반음식점 / 개인사업자 / 업력 6년 / 직원 3명(정규 1, 아르바이트 2)
+신청: 운전자금 5천만 원
+- 대표 말씀: 올해 7~9월 매출이 전년 동기 대비 약 15% 감소(대표 구술, 증빙 미확인). 인근 재개발로 유동인구 감소, 식자재 단가 상승으로 마진 하락.
+- 자금 용도: 식자재 선결제 1천5백만 원, 밀린 임차료 2개월분 약 8백만 원, 주방설비 교체 1천만 원, 나머지 운영비.
+- 기존 부채: 은행 신용대출 3천만 원(월 분할상환 중), 재단 보증 잔액 1천8백만 원(2024년 취급).
+- 임대차: 보증금 3천만 원, 월세 2백만 원, 계약 만료 2027. 3.
+- 상환 계획: 영업이익과 카드매출로 상환, 배달앱 매출 비중(현재 약 20%) 확대 계획.
+- 기타: 세금 분납 중이라고 하나 확인 필요. 현장 방문 11월 중 희망.</code></pre>
+<p><strong>[프롬프트]</strong></p>
+<pre><code>[역할] 당신은 신용보증재단 보증심사역입니다.
+[맥락] 아래는 보증 신청 기업의 가상 상담 메모입니다.
+[작업] 1) 3줄 요약 2) 자금 용도·상환 재원 측면의 확인 쟁점 3개 3) 현장실사 질문 5개(우선순위 표시)
+[형식] 1)은 문장, 2)와 3)은 표
+[제약] 사실로 확인되지 않은 내용은 &quot;확인 필요&quot;로 표시하세요.
+[자료 붙여넣기]</code></pre>
+<p><img src="캡처/022.jpg" alt="입력 화면: 5요소 프롬프트 + 상담일지" /></p>
+<p><img src="캡처/023.jpg" alt="결과 화면" /></p>
+</article><article class="ex"><h3>예제 3-3 · 채권회수 보고서 요약과 상황별 대안</h3><p><strong>[자료]</strong> 가상 채권회수 진행 보고서: 새봄상사 (기업 C)</p>
+<pre><code>채무자: 새봄상사(도소매업, 개인사업자) 대표 이○○ (가상)
+대위변제일: 2025. 8. 20. / 대위변제액: 4천2백만 원 / 회수 누계: 6백만 원 / 잔여 채권: 3천6백만 원(원금 기준, 손해금 별도)
+[진행 경과]
+- 2025. 8.: 대위변제 후 서면 통지 발송
+- 2025. 10.: 연락 두절, 사업장 폐업 확인
+- 2026. 1.: 재산조사. 채무자 명의 부동산 없음, 대표 배우자 명의 차량 있음(채무자 소유 아님), 현재 무직으로 급여 압류 곤란
+- 2026. 3.: 대표 연락 재개, 월 50만 원 분할상환 구두 합의(서면 합의서 미작성)
+- 2026. 4.~8.: 매월 납부
+- 2026. 9.~10.: 미납. 2026. 11. 현재 문자·전화 불통, 변제 의사 확인 필요
+- 연대보증인 1인 있음(대표 지인), 아직 연락한 적 없음
+[검토 필요]
+- 법적 조치 비용 대비 회수 가능성
+- 분할상환 합의의 서면화 및 소멸시효 관련 확인 사항</code></pre>
+<p><strong>[프롬프트]</strong></p>
+<pre><code>[역할] 당신은 신용보증재단 채권관리 담당자입니다.
+[맥락] 아래는 가상의 채권회수 진행 보고서입니다.
+[작업] 1) 핵심 5줄 요약(채무자 상황, 회수 경과, 잔여 채권)
+       2) 상황별 대안 3가지(예: 분할상환 재합의 / 재산조사 후 법적 조치 / 채무조정 안내)
+       3) 담당자가 다음 주 안에 할 일 체크리스트
+[형식] 2)는 표(대안 / 장점 / 단점 / 필요한 확인 서류)
+[제약] 법률 판단이 필요한 부분은 &quot;내부 법무·규정 확인 필요&quot;로 표시하고, 자료에 없는 사실은 쓰지 마세요.
+[자료 붙여넣기]</code></pre>
+<details class="check"><summary>확인 포인트</summary>
+
+<p>확인 포인트: 회수율은 600 ÷ 4,200 = 14.3%입니다. 서면 합의서가 없다는 점, 연대보증인에게 아직 연락하지 않았다는 점을 AI가 짚었는지 보세요.</p>
+</details>
+
+<p><img src="캡처/079.jpg" alt="입력 화면: 채권회수 보고서와 요청" /></p>
+</article></div></div></section>
+<section class="band sec" id="s4"><div class="wrap"><header class="sh"><div class="time">13:00</div><div><p class="kicker">오전 4교시</p><h2>보고서 자동화와 문서 정리</h2><p class="goal">표 자료로 보고서를 만들고 문체를 바꿉니다</p></div></header><div class="exs"><article class="ex"><h3>예제 4-1 · 1페이지 보고서</h3><p><strong>[자료]</strong> 가상 운영 현황: 희망 소상공인 특례보증 (2026. 1.~10.). 엑셀 표를 그대로 복사해 붙여 넣는 연습입니다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>2026. 1.~10.</th>
+<th>전년 동기</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>신청 건수</td>
+<td>4,120</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>승인 건수</td>
+<td>3,350</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>거절 건수</td>
+<td>520</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>보류 건수</td>
+<td>250</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>보증 공급액(억 원)</td>
+<td>1,860</td>
+<td>1,640</td>
+</tr>
+<tr class="even">
+<td>자동심사 보증 비중</td>
+<td>31%</td>
+<td>24%</td>
+</tr>
+<tr class="odd">
+<td>민원(월평균, 건)</td>
+<td>58</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>민원 사유</th>
+<th>비중</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>한도 감액</td>
+<td>41%</td>
+</tr>
+<tr class="even">
+<td>보증 거절</td>
+<td>33%</td>
+</tr>
+<tr class="odd">
+<td>서류 반복 요구</td>
+<td>26%</td>
+</tr>
+</tbody>
+</table>
+<p>메모: 주요 이슈는 서류 보완 요청 증가로 인한 처리 지연과 비대면 신청 비중 확대. 향후 계획(안)은 서류 안내 표준화, 비대면 신청 안내 강화, 지연 지점 지원.</p>
+<p>엑셀에서 표를 복사(Ctrl+C)해 ChatGPT 입력창에 붙여 넣으면(Ctrl+V) 표 형태가 유지됩니다. <strong>[프롬프트]</strong></p>
+<pre><code>아래 자료로 내부 보고용 1페이지 보고서를 작성해 주세요.
+구성: 개요 / 현황 / 쟁점 / 향후 계획. 개조식, 항목마다 3줄 이내.
+승인률과 공급액 증가율은 계산 과정을 함께 보여 주고, 자료에 없는 수치는 만들지 마세요.
+[자료 붙여넣기]</code></pre>
+<details class="check"><summary>확인 포인트</summary>
+
+<p>확인 포인트: 승인률은 3,350 ÷ 4,120 = 81.3%, 공급액 증가율은 (1,860 − 1,640) ÷ 1,640 = 13.4%입니다.</p>
+</details>
+
+<p>수정 요청 예: <code>현황을 표로 바꿔 줘</code> / <code>쟁점을 2개로 줄이고 근거 수치를 붙여 줘</code></p>
+<p><img src="캡처/024.jpg" alt="입력 화면" /></p>
+<p><img src="캡처/025.jpg" alt="결과 화면: 1페이지 보고서" /></p>
+<p><img src="캡처/026.jpg" alt="수정 요청 예: &#39;현황을 표로 바꿔 줘&#39;" /></p>
+</article><article class="ex"><h3>예제 4-2 · 톤 변환</h3><p><strong>[프롬프트]</strong></p>
+<pre><code>위 보고서의 핵심 내용을 다음 세 가지 버전으로 각각 5문장 이내로 바꿔 주세요.
+① 지점장 보고용(개조식) ② 고객 안내용(쉬운 말, 존댓말) ③ 보도자료용(첫 문장에 핵심 수치)</code></pre>
+<p><img src="캡처/028.jpg" alt="톤 변환 결과: 지점장 보고용 · 고객 안내용 · 보도자료용" /></p>
+</article></div></div></section>
+<section class="band sec" id="s5"><div class="wrap"><header class="sh"><div class="time">14:00</div><div><p class="kicker">오후 1교시</p><h2>보증상담 · 기업현황 · 재무 분석</h2><p class="goal">리스크와 3개년 재무 추이에서 점검 포인트를 뽑습니다</p></div></header><div class="exs"><article class="ex"><h3>예제 5-1 · 리스크와 현장실사 체크리스트</h3><p><strong>[자료]</strong> 가상 기업 B: 한빛정밀(주)</p>
+<pre><code>[기업 개요]
+업종: 금속가공 제조업 / 법인 / 설립 2015년(업력 11년) / 직원 18명
+신청: 시설자금 1억 원(CNC 설비 교체) + 운전자금 1억 원(원자재 구입) = 총 2억 원
+주요 거래처 3곳(A사 매출 비중 약 55%)
+
+[현장실사 메모]
+- 공장 임차, 월세 납부 정상. 설비 노후, 가동률 약 70%
+- 원자재 재고가 다소 많고 장기 보유 품목 있음
+- 대표 동종업 경력 20년, 후계자 없음
+- 수주잔고 약 2개월분. 지난해 A사 납품 단가 인하 요구 있었음
+- 대표 개인 부채 별도(주택담보대출 약 1억 2천만 원)</code></pre>
+<p><strong>[프롬프트]</strong></p>
+<pre><code>아래 가상 기업 자료를 바탕으로
+1) 업종 특성과 이 기업의 리스크 5가지(근거 메모 표시)
+2) 추가 현장실사 체크리스트 표(항목 / 확인 방법 / 체크 칸)
+를 작성하세요. 최신 업종 통계가 필요한 부분은 &quot;최신 자료 확인 필요&quot;로 표시하세요.
+[자료 붙여넣기]</code></pre>
+<p><img src="캡처/032.jpg" alt="입력 화면" /></p>
+<p><img src="캡처/036.jpg" alt="결과 화면: 리스크와 현장실사 체크리스트" /></p>
+<p><img src="캡처/035.jpg" alt="이어서 묻기: &#39;여기서 필요한 서류는?&#39;" /></p>
+</article><article class="ex"><h3>예제 5-2 · 3개년 재무 추이</h3><p><strong>[자료]</strong> (단위: 백만 원)</p>
+<pre><code>구분      | 2023년 | 2024년 | 2025년
+매출액    | 2,310  | 2,640  | 2,380
+영업이익  | 148    | 192    | 71
+부채총계  | 1,420  | 1,610  | 1,980
+자기자본  | 880    | 1,010  | 1,040</code></pre>
+<p><strong>[프롬프트]</strong></p>
+<pre><code>아래 3개년 재무 요약으로 매출 증감률, 영업이익률, 부채비율 추이를 표로 정리하고,
+악화 요인으로 추정되는 사항과 추가로 받아야 할 자료 목록을 제시하세요.
+계산은 단계별로 보여 주고, 수치를 임의로 만들지 마세요.
+[자료 붙여넣기]</code></pre>
+<details class="check"><summary>검산값</summary>
+
+<p>검산값: 영업이익률 6.4% → 7.3% → 3.0% / 부채비율 161% → 159% → 190% / 2025년 매출 −9.8%</p>
+</details>
+
+<p><img src="캡처/038.jpg" alt="입력 화면: 재무 표 붙여 넣기" /></p>
+<p><img src="캡처/039.jpg" alt="결과 화면: 재무 지표 변화와 위험 신호" /></p>
+</article><article class="ex"><h3>예제 5-3 · 딥 리서치로 최신 업종 동향</h3><pre><code>금속가공 제조업(CNC 가공, 자동차·기계 부품 납품) 소기업의 최근 1년 경기 동향과 주요 리스크를 조사해 주세요.
+보증심사 담당자가 현장실사 전에 참고할 수 있게 ① 업황 요약 ② 리스크 요인 5가지 ③ 실사 때 확인할 질문 5개로 정리하고, 모든 수치와 주장에 출처를 달아 주세요.</code></pre>
+<details class="check"><summary>비교해 볼 것</summary>
+
+<p>비교해 볼 것: 같은 질문을 일반 대화로 했을 때와 무엇이 다른가요? (최신성, 출처, 구체성)</p>
+</details>
+무료로 비슷하게: 웹 검색을 켜고 "출처 링크를 달아 줘"를 붙여 요청합니다. 어느 쪽이든 <strong>출처 링크는 직접 열어 확인</strong>합니다.
+</article></div></div></section>
+<section class="band sec" id="s6"><div class="wrap"><header class="sh"><div class="time">15:00</div><div><p class="kicker">오후 2교시</p><h2>심사의견서 · 고객 / 민원 응대</h2><p class="goal">의견서 초안, 민원 답변, 1장 Q&A를 만듭니다</p></div></header><div class="exs"><article class="ex"><h3>예제 6-1 · 보증심사의견서 초안</h3><p><strong>[프롬프트]</strong> (자료: 예제 5-1, 5-2 사용)</p>
+<pre><code>다음 가상 자료를 바탕으로 보증심사의견서 초안을 작성하세요.
+구성: 신청 개요 / 사업성 / 재무 상태 / 대표자 역량 / 리스크 및 보완 방안 / 종합의견
+자료에 없는 사실은 쓰지 말고, 보증 여부와 금액 판단이 필요한 부분은 [담당자 판단]으로 비워 두세요.
+[예제 5-1 자료]
+[예제 5-2 자료]</code></pre>
+<p>짝 점검: 근거 없는 서술, 과장 표현("매우 우수", "확실") 찾기</p>
+<p><img src="캡처/041.jpg" alt="입력 화면" /></p>
+<p><img src="캡처/042.jpg" alt="결과 화면: 심사의견서 초안" /></p>
+</article><article class="ex"><h3>예제 6-2 · 민원 답변 (3건 중 1건 선택)</h3><p><strong>[자료]</strong></p>
+<pre><code>① [한도 감액 항의] 신청은 5천만 원인데 3천만 원만 승인됐습니다. 작년에는 5천 받았는데 왜 줄어든 겁니까? 납득이 안 되면 상급 기관에 민원을 넣겠습니다.
+② [보증 거절 항의] 세금 체납 때문에 거절됐다고 하는데 이미 분납 신청해서 매달 내고 있습니다. 이게 거절 사유가 되는 건 불공정합니다.
+③ [서류 반복 요구] 서류를 벌써 세 번째 요구하십니다. 처음에 한꺼번에 알려 주셨으면 되는 것 아닙니까?</code></pre>
+<p><strong>[프롬프트]</strong></p>
+<pre><code>아래 가상 민원에 대해 공감 → 사실 설명 → 대안 안내 순서로 답변문을 작성하세요.
+문체는 정중하게, 규정 인용은 &quot;[규정 확인 필요]&quot;로 표시하세요.
+[민원 1건 붙여넣기]</code></pre>
+<p><img src="캡처/043.jpg" alt="입력 화면: 민원 1건 붙여 넣기" /></p>
+<p><img src="캡처/044.jpg" alt="결과 화면: 공감 → 사실 → 대안 순서의 답변" /></p>
+<p><img src="캡처/046.jpg" alt="문서 편집 화면에서 워드·PDF로 내보내기" /></p>
+<p><img src="캡처/052.jpg" alt="이어서 묻기: 웹 검색으로 실제 규정 근거 찾기. 출처는 직접 열어 확인합니다" /></p>
+</article><article class="ex"><h3>예제 6-3 · 시행문을 영업점 상담용 1장 Q&amp;A로</h3><p><strong>[자료]</strong> 가상 「재도약 특례보증」 시행문</p>
+<pre><code>대상: 최근 3개월 매출이 전년 동기 대비 20% 이상 감소한 소상공인
+한도: 업체당 3천만 원 이내(기존 보증과 합산하여 8천만 원 이내)
+보증료: 연 0.5%, 최초 1년은 50% 감면
+보증기간: 3년(거치 1년 포함), 분할상환
+신청기간: 2026. 12. 15. ~ 2027. 6. 30.
+제외: 휴·폐업, 금융기관 연체 중, 국세·지방세 체납(분납 중인 경우 심사에 반영)
+제출서류: 사업자등록증, 신분증, 매출 증빙, 매출 감소 확인 자료</code></pre>
+<p><strong>[프롬프트]</strong></p>
+<pre><code>아래 시행문을 영업점 상담용 1장짜리 Q&amp;A로 바꿔 주세요. 고객이 실제로 물어볼 질문 8개, 답은 2문장 이내.
+[자료 붙여넣기]</code></pre>
+<p><img src="캡처/060.jpg" alt="입력 화면: 시행문을 1장 Q&amp;A로" /></p>
+</article></div></div></section>
+<section class="band sec" id="s7"><div class="wrap"><header class="sh"><div class="time">16:00</div><div><p class="kicker">오후 3교시</p><h2>보증실적 엑셀 자동화 · 안내문</h2><p class="goal">ChatGPT로 총괄표 자동화 수식을 직접 만듭니다</p></div></header><blockquote>
+<p>엑셀 실습은 <code>총괄표_자동화실습.xlsx</code>을 사용합니다. 오늘의 목표는 수식을 받아 적는 것이 아니라 <strong>ChatGPT로 자동화 템플릿을 직접 만드는 방법</strong>을 익히는 것입니다. 각 시트 맨 아래 '정답 확인'에 ✔가 뜨면 성공입니다. 요청문은 파일의 [요청문] 시트에도 있습니다.</p>
+</blockquote>
+<p><strong>수식을 받을 때마다 지킬 순서</strong>: ① 원장 시트를 열어 열 위치 확인 → ② 구조를 말로 설명해 요청 → ③ 받은 수식을 첫 칸에 넣기 → ④ 동지점 하나만 원장에서 필터로 직접 확인 → ⑤ 복사하고 ✔ 확인</p>
+<div class="exs"><article class="ex"><h3>예제 7-1 · 단계별 요청문</h3><p><strong>② 따라 하기: [가2] 계획(C열)</strong></p>
+<pre><code>제 엑셀 버전은 [   ]입니다.
+[기초자료] 시트 A2:A9에 지점명, C2:C9에 11월 계획 금액이 있습니다.
+[가2_보증공급] 시트 A5에 지점명이 있을 때, 그 지점의 계획 금액을 찾아오는 수식을 C5에 넣고 싶어요.
+아래로 복사해도 범위가 고정되게 해 주세요. 제 버전에서 XLOOKUP이 안 되면 INDEX+MATCH로 알려 주세요.</code></pre>
+<p>같은 방법으로 '전년실적'(B열)도 만들어 보세요. 기초자료의 몇 번째 열인지만 바뀝니다.</p>
+<p><strong>② 따라 하기: [가2] 달성율(E열)</strong></p>
+<pre><code>[가2_보증공급] 시트에서 D5가 실적, C5가 계획입니다. E5에 달성율을 구하고, 계획이 0이거나 비어 있으면 오류 대신 0이 나오게 해 주세요.</code></pre>
+<p>'전년 대비 증감'(F열)은 ChatGPT 없이 직접: <code>=D5-B5</code></p>
+<p><strong>③ 혼자 하기: [가2] 신규·회수보증·기한연장(G~I열)</strong>: 빈칸을 채워서 요청하세요.</p>
+<pre><code>[원장] 시트의 [  ]열에 지점, [  ]열에 구분(신규/회수보증/기한연장), [  ]열에 단계, [  ]열에 금액이 있습니다.
+[가2_보증공급] 시트 A열에 지점, 4행 G~I열 머리글에 구분 이름이 있습니다.
+[     ]인 건만 골라서, 지점별·구분별 금액 합계를 구하는 수식을 G5에 넣고 오른쪽과 아래로 복사하고 싶어요.</code></pre>
+<p><strong>④ 응용: 다른 시트 하나 (추천 [가5_상품별])</strong>: 요청문 없이 직접 쓰세요. 다음 5가지가 들어가면 됩니다.</p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />내 엑셀 버전</label></p></li>
+<li><p><label><input type="checkbox" />원장의 어느 열에 무엇이 있는지</label></p></li>
+<li><p><label><input type="checkbox" />내 표의 어디에 무엇이 있는지 (행 머리글, 열 머리글)</label></p></li>
+<li><p><label><input type="checkbox" />무엇을 구하고 싶은지 (조건 포함: 예 "실행된 건만")</label></p></li>
+<li><p><label><input type="checkbox" />복사할 방향 (아래로 / 오른쪽으로)</label></p></li>
+</ul>
+</article><article class="ex"><h3>예제 7-2 · 증감 분석 보고 코멘트</h3><pre><code>아래는 지점별 보증공급 현황(교육용 가상 데이터)입니다. 지점장 보고용 코멘트를 3줄로 작성해 주세요.
+1) 전체 실적·달성율·전년 대비 증감 2) 주의가 필요한 지점 2곳과 근거 수치 3) 다음 주 확인할 사항
+규칙: 표에 없는 수치나 원인은 쓰지 말고, 원인이 필요하면 &quot;확인 필요&quot;로 표시하세요.
+[가2 표 A4:I13 복사해서 붙여넣기]</code></pre>
+<details class="check"><summary>확인 포인트</summary>
+
+<p>확인 포인트: 달성율은 높은데 전년보다 줄어든 지점이 있습니다. AI가 그걸 짚었나요? 짚지 않았다면 "달성율과 전년 대비 증감을 함께 보고 엇갈리는 지점을 찾아 줘"라고 다시 요청해 보세요.</p>
+</details>
+</article><article class="ex"><h3>예제 7-3 · 안내문 자동화 (A, B 중 택1)</h3><p><strong>A. 기한연장 안내문</strong></p>
+<pre><code>발신: 가상신용보증재단 ○○지점장
+대상: 2027년 1~2월 만기 도래 보증 이용 업체
+내용: 만기 1개월 전부터 기한연장 신청 가능, 신청 기한은 만기일 5영업일 전까지
+신청 방법: 영업점 방문 또는 앱(앱은 소액 건에 한함)
+준비서류: 신청서, 사업자등록증 사본, 최근 1년 부가가치세 신고서
+유의: 연체 중이면 기한연장이 제한될 수 있고, 신용상태가 악화된 경우 한도가 감액될 수 있음
+문의: ○○지점 000-000-0000</code></pre>
+<pre><code>위 정보로 보증 기한연장 안내문을 ① 일반 고객 ② 고령 고객(쉬운 말, 짧은 문장) ③ 연체 이력 고객(조심스러운 톤) 3가지 버전으로 작성해 주세요.
+대상, 기한, 신청 방법, 준비서류, 문의처가 빠지지 않았는지 마지막에 체크리스트로 보여 주세요.</code></pre>
+<p><strong>B. 제도 변경 공지</strong></p>
+<pre><code>변경 항목 | 변경 전 | 변경 후
+보증료율 | 연 0.8% | 연 0.7%
+지원한도 | 5천만 원 | 7천만 원
+신청 방식 | 영업점 위주 | 영업점 + 모바일 앱 전면 확대
+시행일: 2027. 1. 2. (가상)
+적용: 시행일 이후 신규 접수 건부터(기존 보증은 소급 적용하지 않음)
+문의: 고객센터 000-0000-0000</code></pre>
+<pre><code>위 변경 사항으로 고객 공지문을 작성하고, 기존 이용 고객이 가장 많이 물을 질문 3개와 답을 붙여 주세요.
+&quot;기존 보증은 소급 적용하지 않는다&quot;는 점이 오해 없이 전달되는지 마지막에 점검해 주세요.</code></pre>
+<p><img src="캡처/068.jpg" alt="A. 기한연장 안내문 입력 화면" /></p>
+<p><img src="캡처/069.jpg" alt="A. 결과 화면" /></p>
+<p><img src="캡처/080.jpg" alt="B. 제도 변경 공지 입력 화면" /></p>
+<p><img src="캡처/081.jpg" alt="B. 결과 화면" /></p>
+</article><article class="ex"><h3>예제 7-4 · 지점장 보고용 대시보드·인포그래픽</h3><pre><code>아래 지점별 보증공급 현황(교육용 가상 데이터)으로 지점장 보고용 한 장짜리 대시보드를 만들어 주세요.
+① 지점별 달성율 막대그래프(100% 기준선 표시) ② 실적과 전년 대비 증감 비교 차트 ③ 핵심 수치 카드 3개(전체 실적, 달성율, 전년 대비 증감)
+차트 제목과 축은 한글로, 단위는 백만 원으로 표시하세요. 표에 없는 수치는 만들지 마세요.
+[가2 표 A4:I13 붙여넣기]</code></pre>
+<p>이어서: <code>같은 내용을 인포그래픽 이미지 한 장으로 만들어 줘. 숫자는 표와 똑같이 써 줘.</code></p>
+<details class="check"><summary>확인 포인트</summary>
+
+<p>확인 포인트: 이미지 인포그래픽은 보기 좋지만 <strong>숫자나 한글이 틀리게 나오는 경우가 있습니다.</strong> 표와 하나씩 대조해 틀린 곳을 찾아보세요. 보고서에 넣기 전 숫자 대조는 필수입니다.</p>
+</details>
+무료로 비슷하게: `이 표로 엑셀에서 만들기 좋은 차트 종류 2가지와 만드는 순서를 알려 줘` → 엑셀 차트로 직접 만듭니다.
+
+<p><img src="캡처/085.jpg" alt="대시보드 결과: 핵심 수치 카드와 차트. 숫자를 표와 꼭 대조하세요" /></p>
+<p><img src="캡처/086.jpg" alt="이어서 &#39;A4 한 장 PDF로 만들어 줘&#39;" /></p>
+</article></div></div></section>
+<section class="band sec" id="s8"><div class="wrap"><header class="sh"><div class="time">17:00</div><div><p class="kicker">오후 4교시</p><h2>나만의 작성기 · AI 보안 · 업무 설계</h2><p class="goal">비식별화하고 내 업무 자동화 설계도를 받습니다</p></div></header><div class="exs"><article class="ex"><h3>예제 8-1 · 공문 교정기 (채팅 첫 메시지로 붙여 넣기)</h3><p><strong>[지시문]</strong></p>
+<pre><code>당신은 신용보증재단 공문서 교정 담당자입니다.
+사용자가 공문 초안을 붙여 넣으면 다음 순서로 답합니다.
+1) 교정본(공문서체, 간결·정중)
+2) 수정한 부분과 이유 표(원문 / 수정 / 이유)
+3) 확인이 필요한 항목(날짜·수치·규정 근거·수신처)
+규칙: 원문에 없는 사실·수치를 추가하지 않고, 규정 인용은 &quot;[규정 확인 필요]&quot;로 표시하며, 고객 개인정보가 보이면 먼저 경고합니다.
+준비되면 &quot;공문 초안을 붙여넣어 주세요&quot;라고만 답하세요.</code></pre>
+<p><strong>[교정할 공문]</strong></p>
+<pre><code>수신: 은행 지점장님
+제목: 보증서 관련해서
+내용: 우리 재단에서 새로운 보증 상품을 하는데요 이번 달부터 시작하니까 대출해주실 때 보증서가 맞는지 꼭 보시고 해주세요 안 그러면 나중에 문제될 수 있습니다. 협조 부탁드립니다. 문의는 전화 주세요.</code></pre>
+<p><strong>같은 방식의 "심사의견서 작성기" 지시문</strong> (지시문을 메모장에 저장해 두고 필요할 때 첫 메시지로 붙여 넣으면 나만의 챗봇처럼 쓸 수 있습니다)</p>
+<pre><code>당신은 보증심사 보조 도구입니다. 사용자가 가상의 기업 개요·재무 요약·현장실사 메모를 붙여 넣으면
+[신청 개요 / 사업성 / 재무 상태 / 대표자 역량 / 리스크 및 보완 방안 / 종합의견] 6개 항목의 초안을 작성합니다.
+자료에 없는 내용은 쓰지 않고 &quot;[담당자 판단]&quot;으로 비워 두며, 보증 승인 여부는 결정하지 않습니다.
+준비되면 &quot;자료를 붙여 넣어 주세요&quot;라고만 답하세요.</code></pre>
+<p><img src="캡처/070.jpg" alt="입력 화면: 지시문과 교정할 공문" /></p>
+<p><img src="캡처/072.jpg" alt="결과 화면: 교정본과 수정 이유" /></p>
+</article><article class="ex"><h3>예제 8-2 · 비식별화 실습</h3><p><strong>[자료]</strong> (식별정보가 들어 있는 가상 메모입니다. <strong>ChatGPT에 그대로 넣지 말고</strong> 먼저 손으로 비식별화하세요.)</p>
+<pre><code>상호: 행복한분식 / 대표: 김미래 (가상)
+사업자등록번호: 123-45-67890 / 연락처: 010-0000-0000
+주소: 가상시 가상구 가상로 12, 1층
+계좌: 000-000-000000 (가상은행)
+매출: 연 3억 2천만 원, 대출 잔액 7천5백만 원, 최근 1년간 연체 2회
+메모: 대표가 &quot;남편이 운영하던 가게가 폐업해서 연대보증 문제로 걱정&quot;이라고 말함. 가게 앞 공사로 손님이 줄었다고 함.</code></pre>
+<p>비식별화 규칙: 이름 → "A기업 / 대표자 B", 사업자번호·연락처·주소·계좌 삭제, 금액 → 구간(예: 매출 3~4억 원), 날짜 → 월 단위</p>
+<p><strong>[프롬프트]</strong> (비식별화한 메모를 넣고)</p>
+<pre><code>아래 메모에 개인이나 기업을 식별할 수 있는 정보가 남아 있는지 점검하고, 남아 있으면 어떻게 바꿔야 하는지 알려 주세요.
+[비식별화한 메모]</code></pre>
+</article><article class="ex"><h3>예제 8-3 · 내 업무 자동화 설계 + 액션플랜</h3><p><strong>⑤ 설계</strong>: 실제 데이터 없이 구조만 설명합니다.</p>
+<pre><code>제 엑셀 버전은 [   ]입니다.
+저는 매일/매주 [업무 표 이름]을 작성합니다. 원재료는 [시스템에서 내려받는 자료 / 손으로 적는 목록]이고, 열 구성은 [열 이름들]입니다.
+완성해야 하는 표는 [행: ○○별, 열: ○○, ○○, ○○]입니다.
+원재료만 바꾸면 이 표가 자동으로 채워지게 만들고 싶어요. 어떤 순서로 어떤 수식을 만들면 되는지 설계도를 표로 알려 주세요.</code></pre>
+<p>연습용(오늘 파일): <code>제 파일에는 [원장](열: 접수번호, 일자, 지점, 상품, 구분, 단계, 금액)과 [기초자료](지점별 전년실적, 계획, 잔액, 해지, 사고)가 있습니다. 일일업무현황 총괄표(상담접수, 보증공급, 처리기간, 보증잔액, 상품별, 보증사고)를 원장만 바꾸면 자동으로 채워지게 하려면 어떤 순서로 만들면 되나요?</code></p>
+<p><strong>액션플랜</strong></p>
+<pre><code>나는 신용보증재단 [직무] 담당자입니다. 내가 매일/매주 반복하는 업무는 다음과 같습니다: [업무 3가지]
+각 업무에 ChatGPT를 쓸 수 있는 방법과 바로 쓸 수 있는 프롬프트를 하나씩 만들어 주세요.
+단, 실제 고객정보를 넣지 않고 쓸 수 있는 방법이어야 합니다.</code></pre>
+<p><img src="캡처/077.jpg" alt="입력 화면: 내 업무 3가지 적기" /></p>
+<p><img src="캡처/076.jpg" alt="결과 화면: 업무별 활용 방법과 프롬프트" /></p>
+</article></div></div></section>
+<section class="band sec" id="s9"><div class="wrap"><header class="sh"><div class="time">+</div><div><p class="kicker">부록</p><h2>시간이 남을 때 · 사무실에서</h2></div></header><div class="exs"><article class="ex"><h3>부록 A · 협약은행 협조 공문</h3><pre><code>수신: 협약은행 영업점장(가상은행 ○○지점 외)
+제목: 재도약 특례보증 시행에 따른 협조 요청
+내용: 신규 특례보증 시행(2026. 12. 15.)에 따라 대출 취급 시 아래 사항 협조 요청
+1) 보증서 전자 통지 내용 확인 후 취급 2) 보증금액 범위 내에서 취급 3) 보증 내용 변경·취소 사항 발생 시 즉시 통보
+협조 기한: 2026. 12. 10.까지 취급 준비 완료
+담당: ○○지점 ○○○ 대리 (000-000-0000) / 붙임: 재도약 특례보증 시행 안내문 1부</code></pre>
+<p>프롬프트: <code>위 정보로 공문 형식(수신, 제목, 본문 1·2·3 항목, 붙임)에 맞춘 협조 공문을 작성해 주세요. 빠진 필수 항목이 있으면 알려 주세요.</code></p>
+</article><article class="ex"><h3>부록 B · 총괄표 심화 (사무실에서)</h3><p><code>총괄표_자동화실습.xlsx</code>의 회색 시트(가1, 가3, 가4, 나1)를 오늘 배운 방법으로 완성해 보세요. 모두 ✔가 뜨면 총괄표 자동화 템플릿이 완성됩니다.</p>
+</article></div></div></section>
+<section class="band sec" id="s10"><div class="wrap"><header class="sh"><div class="time">A→Z</div><div><p class="kicker">사무실에서</p><h2>우리 총괄표를 엑셀 자동화 파일로</h2><p class="goal">워드 양식에서 시작해 매일 쓰는 자동화 파일까지, 처음부터 끝까지 8단계</p></div></header><blockquote>
+<p>오늘 배운 방법으로 실제 업무 양식(예: 워드로 된 일일업무현황 총괄표)을 "원장만 붙여 넣으면 채워지는 엑셀"로 바꾸는 순서입니다. 하루에 다 하지 않아도 됩니다. <strong>표 하나씩</strong> 완성해 가면 됩니다. <strong>원칙: ChatGPT에는 양식의 구조(표 이름, 행·열 이름)만 설명합니다. 실제 실적 숫자, 고객 정보, 원장 내용은 절대 넣지 않습니다.</strong> 계산은 업무 PC의 엑셀 안에서만 합니다. 먼저 사내 AI 사용 지침을 확인하세요.</p>
+</blockquote>
+<div class="exs"><article class="ex"><h3>1단계 · 준비: 빈 양식과 내 엑셀 버전 확인</h3><ul>
+<li>숫자가 비어 있는 <strong>빈 양식</strong>을 준비합니다. 숫자가 들어간 파일로 작업하지 않습니다.</li>
+<li>엑셀 버전 확인: 파일 → 계정 → 정보 (XLOOKUP은 365·2021 이상)</li>
+<li>원본 워드 파일은 그대로 두고, 새 엑셀 파일 <code>총괄표_자동화.xlsx</code>를 만듭니다.</li>
+</ul>
+</article><article class="ex"><h3>2단계 · 워드 표를 엑셀로 옮기기</h3><p>두 가지 방법 중 하나를 고릅니다.</p>
+<p><strong>방법 A · 복사·붙여넣기 (어디서나 가능, 보안 걱정 없음)</strong> 워드에서 표 전체 선택(표 왼쪽 위 ✚ 표시 클릭) → 복사(Ctrl+C) → 엑셀 빈 시트 A1에 붙여 넣기(Ctrl+V). <strong>표 하나에 시트 하나</strong>로 옮기고 시트 이름을 <code>가1_상담접수</code>, <code>가2_보증공급</code>처럼 바꿉니다.</p>
+<p><strong>방법 B · 워드 파일을 ChatGPT에 올려서 변환 (빠르지만 조건 확인)</strong></p>
+<ul>
+<li>올리기 전 확인: ① <strong>숫자가 하나도 없는 빈 양식</strong>인지 ② 사내 문서를 외부 서비스에 올려도 되는지(<strong>사내 지침</strong>) ③ 파일 업로드 횟수 제한(무료 버전)</li>
+<li>빈 양식 파일을 첨부하고 요청합니다.</li>
+</ul>
+<pre><code>첨부한 워드 파일은 숫자가 없는 빈 업무 양식입니다. 이 안의 표들을 엑셀 파일로 옮겨 주세요.
+- 표 하나에 시트 하나, 시트 이름은 표 제목으로 (예: 가1_상담접수)
+- 행·열 이름과 단위 표시는 그대로, 숫자 칸은 비워 두기
+- 병합 셀은 원래 양식처럼 유지
+- 결재란과 기준일자 칸이 있는 표지 시트도 만들기
+xlsx 파일로 내려받을 수 있게 해 주세요. 변환하면서 빠지거나 바뀐 부분이 있으면 목록으로 알려 주세요.</code></pre>
+<ul>
+<li>받은 파일은 <strong>원본과 꼭 비교</strong>하세요.
+<ul class="task-list">
+<li><label><input type="checkbox" />표 개수와 시트 개수가 같은가</label></li>
+<li><label><input type="checkbox" />지점 이름과 순서가 빠짐없이 같은가 (본점 ~ 남지점, 계)</label></li>
+<li><label><input type="checkbox" />열 이름(상담·접수·실행·진행중 등)과 단위가 같은가</label></li>
+<li><label><input type="checkbox" />칸이 밀리거나 합쳐진 곳은 없는가</label></li>
+</ul></li>
+</ul>
+<p>옮기고 나면 대부분 <strong>병합 셀</strong>과 <strong>"건수/금액 2줄 묶음"</strong> 때문에 수식 넣기가 어렵습니다. 구조를 바꾸는 방법을 ChatGPT에 물어보세요. (표의 행·열 이름만 적고 숫자는 적지 않습니다.)</p>
+<pre><code>제 엑셀 버전은 [   ]입니다.
+워드 양식을 엑셀로 옮겼더니 아래처럼 병합 셀이 많고, 지점마다 &#39;건수&#39;와 &#39;금액&#39;이 2줄로 묶여 있습니다.
+[표 구조 설명: 예) 행: 본점, 동지점, 서지점 ... 각 지점 아래 &#39;건수&#39;, &#39;금액&#39; 2줄 / 열: 누계, 전년실적, 금년실적(계획, 실적, 달성율, 신규, 회수보증, 기한연장)]
+수식을 넣기 쉽게 하려면 이 표를 어떤 모양으로 바꾸는 게 좋을까요?
+보고용으로는 원래 양식 모양을 유지하고 싶습니다. &quot;계산용 시트&quot;와 &quot;보고용 시트&quot;를 나누는 방법도 알려 주세요.</code></pre>
+<p>요령: 처음에는 <strong>계산용 시트를 평평한 표(병합 없음, 1행 = 1지점)로</strong> 만들고, 원래 양식 모양의 보고용 시트는 계산용 시트를 <code>=</code> 로 가져오게 하면 쉽습니다.</p>
+<p><img src="캡처/090.jpg" alt="방법 B 입력 화면: 빈 양식 워드 파일 첨부 + 요청" /></p>
+<p><img src="캡처/091.jpg" alt="방법 B 결과: 표마다 시트로 나뉜 xlsx 내려받기" /></p>
+</article><article class="ex"><h3>3단계 · 원장(재료) 시트 만들기</h3><p>총괄표의 숫자가 어디서 오는지 정합니다. <strong>1행 = 1건</strong>인 목록이 원장입니다.</p>
+<ul>
+<li>업무 시스템에서 상담·접수·실행 내역을 엑셀로 내려받을 수 있다면 → 그 파일의 <strong>열 이름만</strong> 확인합니다.</li>
+<li>내려받을 수 없다면 → 매일 손으로 적던 내용을 1행 = 1건 목록으로 쌓아 가는 시트를 만듭니다.</li>
+</ul>
+<pre><code>제 총괄표에는 [가1 상담접수, 가2 보증공급, ...] 표가 있습니다. (표마다 행·열 이름: [   ])
+이 표들을 자동으로 채우려면 원장(1행 = 1건 목록)에 어떤 열이 꼭 있어야 하나요?
+열 이름과 들어갈 값의 예(예: 단계 = 상담/접수/실행/진행중)를 표로 알려 주세요. 실제 데이터는 드리지 않습니다.</code></pre>
+<p>원장에 없는 숫자(계획, 전년실적, 전월말 잔액 등)는 <strong>[기초자료] 시트</strong>에 지점별로 한 번 적어 두고 매월 바꿉니다.</p>
+</article><article class="ex"><h3>4단계 · 설계도 받기</h3><pre><code>제 엑셀 버전은 [   ]입니다.
+제 파일에는 [원장] 시트(열: [원장 열 이름들])와 [기초자료] 시트(열: [기초자료 열 이름들])가 있습니다.
+계산용 시트는 [시트 이름: 행 = ○○, 열 = ○○, ○○ ...] 입니다.
+원장만 바꾸면 계산용 시트가 자동으로 채워지게 하려면 어떤 순서로 어떤 수식을 넣으면 되는지, 시트별·열별 설계도를 표로 알려 주세요.</code></pre>
+</article><article class="ex"><h3>5단계 · 표 하나씩 수식 넣기 (오늘 한 방법 그대로)</h3><p>추천 순서: <strong>가2 보증공급 → 가5 상품별 → 가1 상담접수 → 가4 보증잔액 → 나머지</strong></p>
+<ol type="1">
+<li>원장 시트를 열어 열 위치 확인</li>
+<li>구조를 말로 설명해 수식 요청 (오늘 [예제 7-1]의 틀 사용)</li>
+<li>첫 칸에 넣고 <strong>한 지점만 원장에서 필터로 직접 세어 비교</strong></li>
+<li>맞으면 아래·오른쪽으로 복사</li>
+<li>원장 범위는 <strong>열 전체</strong>(예: <code>원장!$C:$C</code>)로 지정해 달라고 하면, 원장 길이가 바뀌어도 그대로 작동합니다</li>
+</ol>
+</article><article class="ex"><h3>6단계 · 날짜 조건 넣기 (금일 · 월계 · 누계)</h3><p>실제 총괄표는 "기준일" 기준으로 금일, 월계(월초~기준일), 누계(연초~기준일)를 나눕니다. 표지나 맨 위에 <strong>기준일 칸</strong> 하나를 만들고 요청합니다.</p>
+<pre><code>[표지] 시트 D7에 기준일이 있습니다. [원장] 시트 [  ]열에 일자, [  ]열에 지점, [  ]열에 금액이 있습니다.
+지점별로 ① 일자가 기준일과 같은 건 ② 기준일이 속한 달 1일부터 기준일까지 ③ 그해 1월 1일부터 기준일까지의 건수와 금액을 구하는 수식을 알려 주세요.
+월초와 연초도 기준일에서 자동으로 계산되게 해 주세요. 아래로 복사해도 범위가 고정되어야 합니다.</code></pre>
+<p>이렇게 하면 <strong>기준일만 바꾸면</strong> 날짜별 총괄표가 다시 계산됩니다.</p>
+</article><article class="ex"><h3>7단계 · 검증하기 (가장 중요)</h3><ul>
+<li><strong>지난달에 손으로 만든 총괄표와 비교</strong>하세요. 같은 기간 원장을 넣었을 때 숫자가 같으면 성공입니다.</li>
+<li>표끼리 맞아야 하는 숫자를 확인하는 <strong>[검증] 시트</strong>를 만들면 좋습니다.</li>
+</ul>
+<pre><code>제 총괄표에서 서로 같아야 하는 숫자들이 있습니다. 예) [가2]의 실적 합계 = [가4]의 금월 실행 합계, [가1]의 실행 건수 = [가3]의 실행 건수.
+이런 항목들이 같은지 자동으로 확인해서 &quot;일치/불일치&quot;를 보여 주는 검증 시트 수식을 알려 주세요.</code></pre>
+</article><article class="ex"><h3>8단계 · 매일 쓰는 법과 마무리</h3><ul>
+<li>매일: 원장 붙여 넣기 → 기준일 변경 → 보고용 시트 확인 → 인쇄</li>
+<li>결재란이 있는 보고용 시트는 페이지 설정(용지 맞춤, 인쇄 영역)을 한 번 해 둡니다</li>
+<li>수식이 실수로 지워지지 않게 계산용 시트를 <strong>시트 보호</strong>하고, 원본 파일은 따로 백업합니다</li>
+<li>지점별 코멘트도 숫자를 ChatGPT에 넣지 않고 엑셀 수식으로 만들 수 있습니다. 구조만 설명해 요청하세요.</li>
+</ul>
+<pre><code>[가2] 시트 A열에 지점, E열에 달성율, F열에 전년 대비 증감이 있습니다.
+J열에 &quot;동지점: 달성율 92.2%, 전년 대비 +60&quot;처럼 문장을 자동으로 만들고, 달성율이 100% 미만이면 끝에 &quot;(점검 필요)&quot;를 붙이는 수식을 알려 주세요.</code></pre>
+</article></div></div></section>
+<footer class="band foot"><div class="wrap">이 페이지의 기업명, 인명, 연락처, 금액, 제도는 모두 교육용 가상 자료입니다. 실제 기업·인물·수치·제도와 관계없습니다.</div></footer>
+
+<script>
+{
+const root=document.documentElement,tb=document.getElementById("theme");
+const setTheme=m=>{root.dataset.theme=m;tb.textContent=m==="light"?"어둡게 보기":"밝게 보기";try{localStorage.setItem("theme",m)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem("theme")}catch(e){}
+setTheme(saved==="dark"?"dark":"light");
+tb.addEventListener("click",()=>setTheme(root.dataset.theme==="light"?"dark":"light"));
+const B64="";
+document.querySelectorAll("pre").forEach(p=>{
+ const w=document.createElement("div");w.className="cb";p.parentNode.insertBefore(w,p);w.appendChild(p);
+ const b=document.createElement("button");b.type="button";b.className="cp";b.textContent="복사";w.appendChild(b);
+ b.addEventListener("click",async()=>{
+  const txt=p.innerText.trim();
+  try{await navigator.clipboard.writeText(txt);b.textContent="복사됨";b.classList.add("ok")}
+  catch(e){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Ctrl+C"}
+  setTimeout(()=>{b.textContent="복사";b.classList.remove("ok")},1800);
+ });
+});
+const lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");
+lb.innerHTML='<div class="bar"><span class="cap"></span><button type="button" class="x">닫기</button></div><div class="sc"><img alt=""></div>';
+document.body.appendChild(lb);
+const lbImg=lb.querySelector(".sc img"),lbCap=lb.querySelector(".cap");let lbFrom=null;
+const lbClose=()=>{lb.hidden=true;document.body.style.overflow="";lbFrom&&lbFrom.focus()};
+lb.querySelector(".x").addEventListener("click",lbClose);
+lb.addEventListener("click",e=>{if(e.target===lb)lbClose()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)lbClose()});
+document.querySelectorAll(".ex").forEach(ex=>{
+ const ims=[...ex.querySelectorAll("img")];if(!ims.length)return;
+ const body=document.createElement("div"),aside=document.createElement("aside");aside.className="shots";aside.setAttribute("aria-label","실습 화면");
+ ims.forEach(im=>{
+  const p=im.closest("p");if(p&&p.parentNode)p.remove();
+  im.loading="lazy";im.decoding="async";
+  const f=document.createElement("figure");f.className="shot";
+  const b=document.createElement("button");b.type="button";b.className="th";b.setAttribute("aria-label",im.alt+" 크게 보기");b.appendChild(im);
+  const c=document.createElement("figcaption");c.textContent=im.alt;f.append(b,c);aside.appendChild(f);
+  b.addEventListener("click",()=>{lbFrom=b;lbImg.src=im.src;lbImg.alt=im.alt;lbCap.textContent=im.alt;lb.hidden=false;lb.querySelector(".sc").scrollTop=0;document.body.style.overflow="hidden";lb.querySelector(".x").focus()});
+ });
+ const h=ex.querySelector("h3");[...ex.childNodes].forEach(n=>{if(n!==h)body.appendChild(n)});
+ ex.append(body,aside);ex.classList.add("has-shots");
+});
+document.querySelectorAll(".ex table").forEach(t=>{const w=document.createElement("div");w.className="scroll";t.parentNode.insertBefore(w,t);w.appendChild(t)});
+document.querySelectorAll('input[type=checkbox]').forEach(c=>{c.disabled=false});
+const mark=()=>{
+ const d=new Date(),m=d.getHours()*60+d.getMinutes();
+ document.querySelectorAll("#sched li").forEach(li=>{
+  const [h,mm]=li.dataset.h.split(":").map(Number),s=h*60+mm;
+  li.classList.toggle("now",!li.classList.contains("lunch")&&m>=s&&m<s+60);
+ });
+};
+mark();setInterval(mark,60000);
+const SITE=true;
+const btn=document.getElementById("dlx"),msg=document.getElementById("dlmsg");
+if(SITE){btn.hidden=true;document.getElementById("dla").hidden=false}
+let dl=null;
+const fallback="파일은 강사님이 따로 나눠 드립니다";
+if(!SITE)(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=null}if(!dl){btn.hidden=true;msg.textContent=fallback}})();
+btn.addEventListener("click",async()=>{
+ if(!dl){msg.textContent=fallback;return}
+ const bin=atob(B64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ try{await dl.save({filename:"총괄표_자동화실습.xlsx",data:new Blob([u])});msg.textContent="저장했습니다. 다운로드 폴더를 확인하세요"}
+ catch(e){const c=e&&e.code;msg.textContent=c==="declined"?"저장을 취소했습니다. 다시 누르면 받을 수 있습니다":c==="rate_limited"?"잠시 후 다시 눌러 주세요":fallback}
+});
+}
+</script>
+
+</body>
+</html>
