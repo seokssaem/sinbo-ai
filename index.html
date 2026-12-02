@@ -133,6 +133,10 @@ input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;margin-right:6px
 .cmp2 img{max-height:220px;object-fit:cover;object-position:top}
 @media(max-width:700px){.cmp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.cmp2{grid-template-columns:minmax(0,1fr)}}
+.files{display:flex;flex-wrap:wrap;gap:10px}
+.filebtn{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border-radius:8px;background:var(--finance-icon-bg);color:var(--finance-icon-fg);font-weight:700;text-decoration:none;border:1px solid var(--line)}
+.filebtn:hover{border-color:var(--blue)}
+.filebtn::before{content:"";width:16px;height:16px;margin-right:8px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M5 21h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M5 21h14'/%3E%3C/svg%3E") center/contain no-repeat}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(6,10,24,.97);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;padding:4px 4px 10px;font-size:15px}
 .lb .x{flex:none;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700}
@@ -717,6 +721,16 @@ J열에 &quot;동지점: 달성율 92.2%, 전년 대비 +60&quot;처럼 문장�
 </tr>
 </tbody>
 </table>
+<p><strong>실습 파일 (교육용 가상 자료)</strong>: 아래 두 파일을 받아 "특례보증 상담" 프로젝트에 올려 보세요.</p>
+<p class="files"><a class="filebtn" data-dl href="자료/재도약특례보증_시행문_가상.docx" download="재도약특례보증_시행문_가상.docx">시행문 받기 (docx)</a> <a class="filebtn" data-dl href="자료/재도약특례보증_상담QnA_가상.docx" download="재도약특례보증_상담QnA_가상.docx">상담 Q&amp;A 받기 (docx)</a></p>
+
+<p><strong>따라 하기</strong></p>
+<ol type="1">
+<li>프로젝트 → 새 프로젝트 → 이름 "특례보증 상담"</li>
+<li>아래 <strong>지침 예시</strong>를 복사해 프로젝트 지침에 붙여 넣기</li>
+<li>받은 파일 2개를 프로젝트 <strong>파일</strong>에 올리기</li>
+<li>프로젝트 안에서 새 대화를 열고 아래 질문을 차례로 해 보기</li>
+</ol>
 <p><strong>지침 예시 (특례보증 상담 프로젝트)</strong></p>
 <pre><code>이 프로젝트는 신용보증재단 영업점의 특례보증 상담을 돕는 방입니다.
 - 답변 근거는 이 프로젝트에 올린 시행문과 Q&amp;A 파일만 사용하고, 근거 조항을 (제○조)로 표시합니다.
@@ -724,6 +738,16 @@ J열에 &quot;동지점: 달성율 92.2%, 전년 대비 +60&quot;처럼 문장�
 - 보증 승인 여부와 금액은 판단하지 않고 &quot;[담당자 판단]&quot;으로 남깁니다.
 - 고객 안내문은 존댓말, 짧은 문장, 고령 고객도 이해할 수 있게 씁니다.
 - 대화에 실제 고객 이름·사업자번호·연락처가 보이면 먼저 경고하고 비식별화를 요청합니다.</code></pre>
+<p><strong>프로젝트 안에서 물어볼 질문</strong> (답에 근거 조항이 붙는지, 파일에 없는 건 "[규정 확인 필요]"가 나오는지 확인)</p>
+<pre><code>음식점 사장님이 최근 3개월 매출이 15% 줄었다고 합니다. 재도약 특례보증 대상인가요?</code></pre>
+<pre><code>기존 보증 잔액이 6천만 원 있는 고객은 이 보증으로 최대 얼마까지 받을 수 있나요?</code></pre>
+<pre><code>세금을 분납 중인 고객에게 보내는 안내 문자를 200자 이내로 써 주세요.</code></pre>
+<pre><code>법인 사업자도 신청할 수 있나요?</code></pre>
+<details class="check"><summary>확인 포인트</summary>
+
+<p>확인 포인트: 15% 감소는 대상 아님(제2조), 기존 잔액 6천만 원이면 합산 8천만 원 한도라 최대 2천만 원(제3조②), 분납은 "심사에 반영"(제7조), 법인 여부는 파일에 없으므로 "[규정 확인 필요]"가 나와야 정상입니다.</p>
+</details>
+
 <p><strong>주의</strong>: 프로젝트 파일에도 실제 고객정보·실적은 넣지 않습니다. 양식, 규정 요약, 수치를 지운 예시만 넣습니다.</p>
 </article><article class="ex"><h3>F-2 · 예약: 매일 · 매주 월요일 · 매월 말에 알아서 정리받기</h3><p><strong>예약</strong>은 정해 둔 때에 ChatGPT가 스스로 프롬프트를 실행하고 결과를 알려 주는 기능입니다. 왼쪽 메뉴 <strong>예약</strong>에서 보거나, 대화에서 "매주 월요일 아침마다 ~해 줘"라고 말하면 만들어집니다.</p>
 <ul>
@@ -990,6 +1014,11 @@ if(SITE){btn.hidden=true;document.getElementById("dla").hidden=false}
 let dl=null;
 const fallback="파일은 강사님이 따로 나눠 드립니다";
 if(!SITE)(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=null}if(!dl){btn.hidden=true;msg.textContent=fallback}})();
+document.querySelectorAll("a[data-dl]").forEach(a=>a.addEventListener("click",async e=>{
+ if(SITE)return; e.preventDefault();
+ if(!dl)return;
+ try{const r=await fetch(a.getAttribute("href"));const bl=await r.blob();await dl.save({filename:decodeURIComponent(a.getAttribute("href").split("/").pop()),data:bl})}catch(err){}
+}));
 btn.addEventListener("click",async()=>{
  if(!dl){msg.textContent=fallback;return}
  const bin=atob(B64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
